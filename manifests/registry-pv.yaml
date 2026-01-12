@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: registry-pv
+  namespace: develop
+spec:
+  capacity:
+    storage: 20Gi
+  storageClassName: local-storage
+  accessModes:
+  - ReadWriteOnce
+  hostPath:
+    path: /data/registry
+    type: DirectoryOrCreate
+  persistentVolumeReclaimPolicy: Retain
